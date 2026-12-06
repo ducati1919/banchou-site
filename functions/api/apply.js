@@ -98,21 +98,27 @@ export async function onRequestPost({ request, env }) {
     ? `【収納番長】お問い合わせ ${subjectName}様`
     : `【収納番長】申込み・空き確認 ${subjectName}様`;
 
-  const response = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${env.RESEND_API_KEY}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      from,
-      to: [env.MAIL_TO || MAIL_TO],
-      reply_to: body.email && body.email !== '未入力' ? body.email : undefined,
-      subject,
-      text: body.summary,
-      html: buildHtml(body)
-    })
-  });
+  let response;
+  try {
+    response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        from,
+        to: [env.MAIL_TO || MAIL_TO],
+        reply_to: body.email && body.email !== '未入力' ? body.email : undefined,
+        subject,
+        text: body.summary,
+        html: buildHtml(body)
+      }),
+      signal: AbortSignal.timeout(15000)
+    });
+  } catch (error) {
+    return json({ ok: false, error: 'メール送信に失敗しました。', detail: String(error && error.message ? error.message : error) }, 502);
+  }
 
   if (!response.ok) {
     const detail = await response.text();
