@@ -100,8 +100,27 @@ async function handlePost({ request, env }) {
     }
   }
 
+
+  if (body?.name === '__probe_post_invalid__' || body?.name === '__probe_post_signal__' || body?.name === '__probe_post_real__') {
+    const init = {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body.name === '__probe_post_real__'
+        ? { from: env.MAIL_FROM || 'onboarding@resend.dev', to: ['room.banchou@gmail.com'], subject: '【収納番長】送信テスト（動作確認）', text: 'これは動作確認のためのテスト送信です。対応は不要です。' }
+        : {})
+    };
+    if (body.name === '__probe_post_signal__') init.signal = AbortSignal.timeout(15000);
+    try {
+      const r = await fetch('https://api.resend.com/emails', init);
+      const t = await r.text();
+      return json({ probe: body.name, status: r.status, body: t.slice(0, 300) });
+    } catch (e) {
+      return json({ probe: body.name, error: String(e && e.name ? e.name + ': ' + e.message : e) });
+    }
+  }
+
   if (!body?.summary || !body?.name || !body?.tel) {
-    return json({ ok: false, error: 'お名前と電話番号を入力してください。(v4)' }, 400);
+    return json({ ok: false, error: 'お名前と電話番号を入力してください。(v5)' }, 400);
   }
 
   const from = env.MAIL_FROM || 'onboarding@resend.dev';
@@ -144,6 +163,6 @@ export async function onRequestPost(context) {
   try {
     return await handlePost(context);
   } catch (error) {
-    return json({ ok: false, error: 'メール送信に失敗しました。', detail: 'v4:' + String(error && error.name ? error.name + ': ' + error.message : error) }, 502);
+    return json({ ok: false, error: 'メール送信に失敗しました。', detail: 'v5:' + String(error && error.name ? error.name + ': ' + error.message : error) }, 502);
   }
 }
