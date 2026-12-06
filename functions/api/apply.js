@@ -31,6 +31,7 @@ function field(label, value) {
 }
 
 function buildHtml(body) {
+  const title = body.kind === 'inquiry' ? 'トランクルーム収納番長 お問い合わせ' : 'トランクルーム収納番長 申込み・空き確認';
   const rows = [
     field('申込区分', body.applicantType),
     field('お名前', body.name),
@@ -60,7 +61,7 @@ function buildHtml(body) {
   </style>
 </head>
 <body>
-  <h1>トランクルーム収納番長 申込み・空き確認</h1>
+  <h1>${title}</h1>
   <table>${rows}</table>
   <pre>${escapeHtml(body.summary || '')}</pre>
 </body>
@@ -83,13 +84,19 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: 'メール送信設定が未設定です。' }, 500);
   }
 
+  if (body?.website && body.website !== '未入力') {
+    return json({ ok: true });
+  }
+
   if (!body?.summary || !body?.name || !body?.tel) {
     return json({ ok: false, error: 'お名前と電話番号を入力してください。' }, 400);
   }
 
   const from = env.MAIL_FROM || 'onboarding@resend.dev';
   const subjectName = body.name && body.name !== '未入力' ? body.name : 'お客様';
-  const subject = `【収納番長】申込み・空き確認 ${subjectName}様`;
+  const subject = body.kind === 'inquiry'
+    ? `【収納番長】お問い合わせ ${subjectName}様`
+    : `【収納番長】申込み・空き確認 ${subjectName}様`;
 
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
