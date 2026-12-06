@@ -72,7 +72,7 @@ export async function onRequestOptions() {
   return new Response(null, { headers: corsHeaders });
 }
 
-export async function onRequestPost({ request, env }) {
+async function handlePost({ request, env }) {
   let body;
   try {
     body = await request.json();
@@ -89,7 +89,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   if (!body?.summary || !body?.name || !body?.tel) {
-    return json({ ok: false, error: 'お名前と電話番号を入力してください。' }, 400);
+    return json({ ok: false, error: 'お名前と電話番号を入力してください。(v3)' }, 400);
   }
 
   const from = env.MAIL_FROM || 'onboarding@resend.dev';
@@ -126,4 +126,12 @@ export async function onRequestPost({ request, env }) {
   }
 
   return json({ ok: true });
+}
+
+export async function onRequestPost(context) {
+  try {
+    return await handlePost(context);
+  } catch (error) {
+    return json({ ok: false, error: 'メール送信に失敗しました。', detail: 'v3:' + String(error && error.name ? error.name + ': ' + error.message : error) }, 502);
+  }
 }
