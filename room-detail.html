@@ -39,6 +39,7 @@
 .detail-btn.apply { background: var(--orange); box-shadow: 0 4px 0 var(--orange-deep); }
 .detail-btn.line { background: #06C755; box-shadow: 0 4px 0 var(--green-deep); }
 .detail-btn.tel { background: var(--ink); box-shadow: 0 4px 0 rgba(0,0,0,.35); }
+.detail-btn.inquiry { background: white; color: var(--ink); border: 2px solid var(--ink); box-shadow: 0 4px 0 rgba(0,0,0,.18); }
 .detail-btn.back { background: white; color: var(--ink); border: 2px solid var(--line); box-shadow: none; }
 .detail-note { margin-top: 22px; color: var(--ink-2); font-size: 13px; line-height: 1.8; }
 @media (max-width: 860px) {
@@ -111,10 +112,11 @@
         <div class="detail-actions">
           <a class="detail-btn line" id="lineLink" href="https://lin.ee/R9sF0Qmn" target="_blank" rel="noopener">LINEでこの部屋を確認</a>
           <a class="detail-btn apply" id="applyLink" href="apply.html">この部屋で申し込む</a>
+          <a class="detail-btn inquiry" id="inquiryLink" href="contact.html#inquiry-form">フォームで空きを聞く</a>
           <a class="detail-btn tel" href="tel:0120666780">電話で確認する</a>
           <a class="detail-btn back" href="rooms.html">一覧に戻る</a>
         </div>
-        <p class="detail-note">空室状況は変動します。LINEまたは電話で部屋番号を伝えていただくと、最新状況を確認できます。</p>
+        <p class="detail-note">空室状況は変動します。LINE・電話・フォームで部屋番号を伝えていただくと、最新状況を確認できます。</p>
       </aside>
     </div>
   </section>
@@ -184,6 +186,11 @@ if (!room) {
     } else {
       applyLink.remove();
     }
+  }
+  const inquiryLink = document.getElementById('inquiryLink');
+  if (inquiryLink) {
+    inquiryLink.href = `contact.html?room=${encodeURIComponent(room.no)}#inquiry-form`;
+    inquiryLink.textContent = room.vacant ? `${room.no}号室の空きをフォームで聞く` : '近いサイズの空きをフォームで聞く';
   }
 }
 

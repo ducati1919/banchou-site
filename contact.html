@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="canonical" href="https://s-banchou.com/contact" />
 <title>お問い合わせ | トランクルーム収納番長</title>
-<meta name="description" content="トランクルーム収納番長へのお問い合わせ。空き状況・見学予約・サイズ相談はLINEまたはお電話でお気軽にご連絡ください。" />
+<meta name="description" content="トランクルーム収納番長へのお問い合わせ。空き状況・見学予約・サイズ相談はLINE・お電話・フォームでお気軽にご連絡ください。フォームは名前と電話番号だけで送れます。" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -44,6 +44,43 @@
 }
 .contact-action.line { background: var(--green); }
 .contact-action.tel { background: var(--orange); }
+.contact-action.form { background: var(--ink); }
+.inquiry-panel {
+  max-width: 1040px;
+  margin: 0 auto 28px;
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  padding: 32px;
+  background: var(--cream);
+  box-shadow: var(--shadow-sm);
+}
+.inquiry-panel h2 { font-size: 22px; font-weight: 900; margin-bottom: 8px; }
+.inquiry-panel .inquiry-lead { color: var(--ink-2); font-size: 14px; line-height: 1.8; margin-bottom: 22px; }
+.inquiry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.form-field { display: grid; gap: 7px; }
+.form-field.full { grid-column: 1 / -1; }
+.form-field label { font-size: 13px; font-weight: 900; color: var(--ink); }
+.form-field label span { color: var(--red); margin-left: 4px; }
+.form-field input, .form-field select, .form-field textarea { width: 100%; border: 2px solid var(--line); border-radius: 12px; background: white; padding: 12px 14px; font: inherit; font-size: 14px; color: var(--ink); outline: none; transition: border-color .18s, box-shadow .18s; }
+.form-field textarea { min-height: 110px; resize: vertical; line-height: 1.7; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 4px rgba(239,111,22,.12); }
+.form-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.inquiry-submit-row { margin-top: 22px; display: grid; gap: 10px; justify-items: center; }
+.form-submit { border: 0; border-radius: 999px; min-height: 52px; padding: 12px 44px; font-weight: 900; font-family: 'M PLUS Rounded 1c', sans-serif; font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; background: #06C755; color: white; box-shadow: 0 4px 0 var(--green-deep); }
+.form-submit:disabled { opacity: .65; cursor: wait; box-shadow: none; }
+.inquiry-privacy { color: var(--ink-3); font-size: 12px; line-height: 1.7; text-align: center; }
+.form-result { display: none; margin-top: 20px; border: 2px solid rgba(6,199,85,.34); background: #F2FFF6; border-radius: 16px; padding: 18px; }
+.form-result.open { display: block; }
+.form-result.error { border-color: rgba(215,62,44,.34); background: #FFF7F4; }
+.form-result.error strong { color: var(--red); }
+.form-result strong { display: block; color: var(--green-deep); margin-bottom: 8px; }
+.form-result p { font-size: 13px; color: var(--ink-2); line-height: 1.7; margin-bottom: 12px; }
+.form-result pre { white-space: pre-wrap; font: inherit; font-size: 13px; line-height: 1.75; color: var(--ink-2); background: white; border: 1px solid rgba(6,199,85,.22); border-radius: 12px; padding: 14px; max-height: 260px; overflow: auto; }
+.form-result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.form-result-actions a, .form-result-actions button { border-radius: 999px; padding: 10px 18px; font-weight: 900; font-size: 13px; font-family: 'M PLUS Rounded 1c', sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.form-result-actions .line-link { background: #06C755; color: white; box-shadow: 0 3px 0 var(--green-deep); }
+.form-result-actions .mail-link { background: var(--orange); color: white; box-shadow: 0 3px 0 var(--orange-deep); }
+.form-result-actions .copy-btn { background: white; color: var(--ink); border: 2px solid var(--line); }
 .contact-action small { display: block; opacity: .9; font-family: 'Noto Sans JP', sans-serif; font-size: 11px; font-weight: 700; margin-top: 3px; }
 .contact-body { padding: 72px 24px; background: white; }
 .contact-grid { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -83,6 +120,8 @@
   .menu-toggle.open span::before { top: 0; transform: rotate(45deg); }
   .menu-toggle.open span::after { top: 0; transform: rotate(-45deg); }
   .contact-hero-inner, .contact-grid { grid-template-columns: 1fr; }
+  .inquiry-grid { grid-template-columns: 1fr; }
+  .inquiry-panel { padding: 24px 18px; }
   .message-samples, .contact-photo-grid { grid-template-columns: 1fr; }
 }
 </style>
@@ -124,8 +163,8 @@
     <div class="contact-hero-inner">
       <div>
         <span class="section-eyebrow">CONTACT</span>
-        <h1>空き状況・見学予約は<br><span>LINEかお電話</span>が確実です</h1>
-        <p>フォーム送信の取りこぼしを防ぐため、現在はLINEと電話で直接受け付けています。気になる部屋番号、荷物の量、使い始めたい時期を送っていただければ、確認して折り返します。</p>
+        <h1>空き状況・見学予約は<br><span>LINE・電話・フォーム</span>から</h1>
+        <p>LINE・お電話・フォームの3つの方法で受け付けています。フォームは名前と電話番号だけで送れます。気になる部屋番号、荷物の量、使い始めたい時期を書いていただければ、確認して折り返します。</p>
       </div>
       <div class="quick-card">
         <h2>すぐ確認したい方はこちら</h2>
@@ -139,12 +178,72 @@
             <span>0120-666-780<small>お急ぎの方はお電話ください</small></span>
             <span>→</span>
           </a>
+          <a class="contact-action form" href="#inquiry-form">
+            <span>フォームで聞く<small>名前と電話番号だけで送れます</small></span>
+            <span>→</span>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
   <section class="contact-body">
+    <div class="inquiry-panel" id="inquiry-form">
+      <span class="section-eyebrow">FORM</span>
+      <h2>フォームで空きを聞く</h2>
+      <p class="inquiry-lead">名前と電話番号だけで送れます。「この部屋は空いてる？」「荷物に合うサイズは？」など、気軽にどうぞ。確認して1営業日以内に折り返します。</p>
+      <form id="inquiryForm" novalidate>
+        <div class="inquiry-grid">
+          <div class="form-field">
+            <label for="inquiryName">お名前<span>必須</span></label>
+            <input id="inquiryName" name="name" type="text" autocomplete="name" required placeholder="例：山田 太郎">
+          </div>
+          <div class="form-field">
+            <label for="inquiryTel">電話番号<span>必須</span></label>
+            <input id="inquiryTel" name="tel" type="tel" autocomplete="tel" required placeholder="例：090-0000-0000">
+          </div>
+          <div class="form-field">
+            <label for="inquiryEmail">メールアドレス（任意）</label>
+            <input id="inquiryEmail" name="email" type="email" autocomplete="email" placeholder="例：example@mail.jp">
+          </div>
+          <div class="form-field">
+            <label for="inquiryRoom">気になる部屋・サイズ（任意）</label>
+            <input id="inquiryRoom" name="room" type="text" placeholder="例：108号室 / 1帖くらい">
+          </div>
+          <div class="form-field">
+            <label for="inquiryContactTime">連絡しやすい時間帯（任意）</label>
+            <select id="inquiryContactTime" name="contactTime">
+              <option value="">選択してください</option>
+              <option value="いつでも">いつでも</option>
+              <option value="午前">午前</option>
+              <option value="午後">午後</option>
+              <option value="夕方以降">夕方以降</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label for="inquiryMessage">相談内容（任意）</label>
+            <textarea id="inquiryMessage" name="message" placeholder="例：衣装ケース10個と布団を預けたいです。来月から使いたいので、空きとおすすめのサイズを教えてください。見学も希望します。"></textarea>
+          </div>
+        </div>
+        <div class="form-honeypot" aria-hidden="true">
+          <label>ウェブサイト<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <div class="inquiry-submit-row">
+          <button class="form-submit" id="inquirySubmit" type="submit">送信する</button>
+          <p class="inquiry-privacy">いただいた情報は、お問い合わせへの回答と空室のご案内のみに使用します。</p>
+        </div>
+        <div class="form-result" id="inquiryResult" aria-live="polite">
+          <strong id="inquiryResultTitle"></strong>
+          <p id="inquiryResultNote"></p>
+          <pre id="inquirySummary"></pre>
+          <div class="form-result-actions">
+            <a class="line-link" id="inquiryLineLink" href="https://lin.ee/R9sF0Qmn" target="_blank" rel="noopener">LINEでも送る</a>
+            <a class="mail-link" id="inquiryMailLink" href="mailto:room.banchou@gmail.com">メールでも送る</a>
+            <button class="copy-btn" id="inquiryCopy" type="button">内容をコピー</button>
+          </div>
+        </div>
+      </form>
+    </div>
     <div class="contact-grid">
       <div class="info-panel">
         <h2>お問い合わせできること</h2>
@@ -207,6 +306,116 @@ if (toggle && nav) {
   toggle.addEventListener('click', () => {
     nav.classList.toggle('open');
     toggle.classList.toggle('open');
+  });
+}
+</script>
+<script>
+const inquiryForm = document.getElementById('inquiryForm');
+const inquiryResult = document.getElementById('inquiryResult');
+const inquiryResultTitle = document.getElementById('inquiryResultTitle');
+const inquiryResultNote = document.getElementById('inquiryResultNote');
+const inquirySummary = document.getElementById('inquirySummary');
+const inquirySubmit = document.getElementById('inquirySubmit');
+const inquiryLineLink = document.getElementById('inquiryLineLink');
+const inquiryMailLink = document.getElementById('inquiryMailLink');
+const inquiryCopy = document.getElementById('inquiryCopy');
+const inquiryMailTo = 'room.banchou@gmail.com';
+const inquiryLineShareBase = 'https://line.me/R/share?text=';
+
+function inquiryValue(formData, key) {
+  return (formData.get(key) || '').toString().trim() || '未入力';
+}
+
+const inquiryRoomParam = new URLSearchParams(location.search).get('room');
+if (inquiryRoomParam && inquiryForm) {
+  const roomInput = inquiryForm.querySelector('[name="room"]');
+  if (roomInput && !roomInput.value.trim()) {
+    roomInput.value = inquiryRoomParam.endsWith('号室') ? inquiryRoomParam : `${inquiryRoomParam}号室`;
+  }
+}
+
+if (inquiryForm && inquiryResult && inquirySummary) {
+  inquiryForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!inquiryForm.reportValidity()) return;
+
+    const formData = new FormData(inquiryForm);
+    if (inquiryValue(formData, 'website') !== '未入力') return;
+
+    const summary = [
+      'トランクルーム収納番長 お問い合わせ',
+      '',
+      `お名前：${inquiryValue(formData, 'name')}`,
+      `電話番号：${inquiryValue(formData, 'tel')}`,
+      `メール：${inquiryValue(formData, 'email')}`,
+      `気になる部屋・サイズ：${inquiryValue(formData, 'room')}`,
+      `連絡しやすい時間帯：${inquiryValue(formData, 'contactTime')}`,
+      '',
+      '相談内容：',
+      inquiryValue(formData, 'message')
+    ].join('\n');
+
+    inquirySummary.textContent = summary;
+    if (inquiryLineLink) {
+      inquiryLineLink.href = `${inquiryLineShareBase}${encodeURIComponent(summary)}`;
+    }
+    if (inquiryMailLink) {
+      inquiryMailLink.href = `mailto:${inquiryMailTo}?subject=${encodeURIComponent('トランクルーム収納番長 お問い合わせ')}&body=${encodeURIComponent(summary)}`;
+    }
+    inquiryResult.classList.remove('error');
+    inquiryResult.classList.add('open');
+    inquiryResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    if (inquirySubmit) {
+      inquirySubmit.disabled = true;
+      inquirySubmit.textContent = '送信中です...';
+    }
+    inquiryResultTitle.textContent = '送信中です';
+    inquiryResultNote.textContent = '';
+
+    try {
+      const response = await fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: 'inquiry',
+          summary,
+          applicantType: 'お問い合わせ',
+          name: inquiryValue(formData, 'name'),
+          tel: inquiryValue(formData, 'tel'),
+          email: inquiryValue(formData, 'email'),
+          room: inquiryValue(formData, 'room'),
+          contactTime: inquiryValue(formData, 'contactTime'),
+          website: inquiryValue(formData, 'website')
+        })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error || '送信できませんでした');
+      }
+      inquiryResultTitle.textContent = '送信しました';
+      inquiryResultNote.textContent = 'ありがとうございます。確認して1営業日以内に折り返します。お急ぎの方はLINEまたはお電話（0120-666-780）へご連絡ください。';
+    } catch (error) {
+      inquiryResult.classList.add('error');
+      inquiryResultTitle.textContent = '自動送信できませんでした';
+      inquiryResultNote.textContent = 'お手数ですが、下の内容をコピーしてLINEまたはメールで送ってください。お電話（0120-666-780）でも受け付けています。';
+    } finally {
+      if (inquirySubmit) {
+        inquirySubmit.disabled = false;
+        inquirySubmit.textContent = '送信する';
+      }
+    }
+  });
+}
+
+if (inquiryCopy && inquirySummary && inquiryResultTitle) {
+  inquiryCopy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(inquirySummary.textContent);
+      inquiryResultTitle.textContent = 'コピーしました。LINEで貼り付けて送ってください';
+    } catch (error) {
+      inquiryResultTitle.textContent = 'コピーできない場合は、下の内容を選択してLINEへ貼り付けてください';
+    }
   });
 }
 </script>
