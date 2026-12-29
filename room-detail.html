@@ -109,6 +109,13 @@
           <div class="spec-row"><dt>月額料金</dt><dd id="specPrice">-</dd></div>
           <div class="spec-row"><dt>空室状況</dt><dd id="specStatus">-</dd></div>
         </dl>
+        <div class="detail-note">
+          <strong>キャンペーン適用時（全室共通・6か月以上）</strong>
+          <p>初月は無料、2・3か月目は各20%オフです。契約時に2か月分をまとめて銀行振込で前払いしていただきます。</p>
+          <p id="campaignAmounts" hidden><strong id="initialTransfer"></strong><br><span id="rentBreakdown"></span></p>
+          <p>6か月分の一括振込は不要です。入金確認後に鍵を発送します。4か月目以降はクレジットカードまたは口座振替で月払いです。</p>
+          <a href="campaign.html"><u>キャンペーンの詳細を見る</u></a>
+        </div>
         <div class="detail-actions">
           <a class="detail-btn line" id="lineLink" href="https://lin.ee/R9sF0Qmn" target="_blank" rel="noopener">LINEでこの部屋を確認</a>
           <a class="detail-btn apply" id="applyLink" href="apply.html">この部屋で申し込む</a>
@@ -178,6 +185,13 @@ if (!room) {
   const status = document.getElementById('specStatus');
   status.textContent = room.vacant ? '空室あり' : '満室';
   status.className = `status-text ${room.vacant ? 'vacant' : 'occupied'}`;
+  if (room.vacant) {
+    const discountedRent = Math.round(room.price * 0.8);
+    const advance = discountedRent * 2;
+    document.getElementById('initialTransfer').textContent = '初回の振込額 ' + yen(advance) + '（' + yen(discountedRent) + '×2か月分）';
+    document.getElementById('rentBreakdown').textContent = '4か月目以降は月額' + yen(room.price) + '。最初の6か月の賃料合計は' + yen(advance + room.price * 3) + '（税込）です。';
+    document.getElementById('campaignAmounts').hidden = false;
+  }
   const applyLink = document.getElementById('applyLink');
   if (applyLink) {
     if (room.vacant) {
