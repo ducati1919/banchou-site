@@ -185,7 +185,7 @@
         <p>気になる部屋番号、荷物量、使い始めたい時期を送ってください。空き状況を確認して折り返します。</p>
         <div class="apply-campaign">
           <strong>新規ご契約キャンペーン</strong>
-          <span>全室共通で、6か月以上のご契約が対象です。初月無料、2・3か月目は各20%オフ。契約時に2・3か月目の賃料をまとめて銀行振込で前払いしていただきます。6か月分の一括振込は不要です。</span>
+          <span>全室共通で、6か月以上のご契約が対象です。初月無料、2・3か月目は各20%オフ。契約時に2・3か月目の賃料をまとめて銀行振込またはクレジットカード決済で前払いしていただきます。6か月分の一括払いは不要です。</span>
         </div>
         <div class="apply-actions">
           <a class="apply-action line" href="https://lin.ee/R9sF0Qmn" target="_blank" rel="noopener"><span>LINEで空室確認<small>写真・スクショも送れます</small></span><span>→</span></a>
@@ -193,7 +193,7 @@
         </div>
         <div class="campaign-mini">
           <strong>キャンペーン：初月無料＋2・3か月目20%オフ</strong>
-          <span>入金確認後に鍵を発送します。4か月目以降は月払いです。申込み時に「キャンペーン希望」とお知らせください。</span>
+          <span>お支払い確認後に鍵を発送します。4か月目以降は月払いです。申込み時に「キャンペーン希望」とお知らせください。</span>
           <a href="/campaign">キャンペーン詳細を見る</a>
         </div>
       </div>
@@ -209,7 +209,7 @@
             <li><div><strong>空室確認</strong><span>LINEまたは電話で、希望サイズ・利用開始時期・見学希望をお知らせください。</span></div></li>
             <li><div><strong>見学・サイズ確認</strong><span>現地でお部屋の広さ、入口、台車、駐車スペースを確認できます。</span></div></li>
             <li><div><strong>お申し込み・ご契約</strong><span>本人確認書類、非常時連絡先、支払い方法を確認します。契約書類は署名・捺印のうえご返送いただきます。</span></div></li>
-            <li><div><strong>鍵を受け取り利用開始</strong><span>キャンペーン適用時は前払賃料の入金確認後に鍵を発送します。カードキー1枚とルームキー2本を受け取り、ご利用開始日を迎えたら、24時間365日出し入れできます。</span></div></li>
+            <li><div><strong>鍵を受け取り利用開始</strong><span>キャンペーン適用時は前払賃料のお支払い確認後に鍵を発送します。カードキー1枚とルームキー2本を受け取り、ご利用開始日を迎えたら、24時間365日出し入れできます。</span></div></li>
           </ol>
         </div>
         <div class="panel">
@@ -242,7 +242,7 @@
           <div class="contract-card">
             <h3>お支払い・契約期間</h3>
             <ul>
-              <li>キャンペーンをご利用の方は、契約時に2・3か月目の賃料をまとめて銀行振込で前払い。4か月目以降は通常賃料の月払い（クレジットカードまたは口座振替）</li>
+              <li>キャンペーンをご利用の方は、契約時に2・3か月目の賃料をまとめて銀行振込またはクレジットカード決済で前払い。4か月目以降は通常賃料の月払い（クレジットカードまたは口座振替）</li>
               <li>口座振替は毎月26日、クレジットカードは毎月13日決済</li>
               <li>契約満了1か月前までに解約申出がなければ6か月ごとに自動更新</li>
               <li>解約は前々月末までにご連絡ください。日割り解約はできません</li>
@@ -396,6 +396,16 @@
               <input id="contactTime" name="contactTime" type="text" placeholder="例：平日18時以降">
             </div>
             <div class="form-field">
+              <label for="initialPayment">契約時のお支払い方法（キャンペーン適用時）</label>
+              <select id="initialPayment" name="initialPayment">
+                <option value="未定">未定</option>
+                <option value="銀行振込">銀行振込</option>
+                <option value="クレジットカード">クレジットカード</option>
+                <option value="相談したい">相談したい</option>
+              </select>
+              <div class="form-help">初月無料・2・3か月目20%オフ。割引後の2か月分のお支払い方法をご選択ください。</div>
+            </div>
+            <div class="form-field">
               <label for="payment">毎月のお支払い方法</label>
               <select id="payment" name="payment">
                 <option value="未定">未定</option>
@@ -403,7 +413,7 @@
                 <option value="口座振替">口座振替</option>
                 <option value="相談したい">相談したい</option>
               </select>
-              <div class="form-help">キャンペーン適用時は4か月目以降のお支払い方法をお選びください。契約時の前払賃料は銀行振込です。<br>口座振替は毎月26日、クレジットカードは毎月13日決済です。</div>
+              <div class="form-help">キャンペーン適用時は4か月目以降のお支払い方法をお選びください。契約時の前払賃料は銀行振込またはクレジットカード決済でお支払いいただけます。<br>口座振替は毎月26日、クレジットカードは毎月13日決済です。</div>
             </div>
             <div class="form-field">
               <label for="guarantor">保証人・非常時連絡先</label>
@@ -629,7 +639,8 @@ if (applyForm && formResult && formSummary) {
       `希望の部屋・サイズ：${valueOf(formData, 'room')}`,
       `利用開始希望日：${valueOf(formData, 'start')}`,
       `利用期間：${valueOf(formData, 'period')}`,
-      `支払い方法：${valueOf(formData, 'payment')}`,
+      `契約時のお支払い方法（キャンペーン適用時）：${valueOf(formData, 'initialPayment')}`,
+      `毎月のお支払い方法：${valueOf(formData, 'payment')}`,
       `見学希望：${valueOf(formData, 'visit')}`,
       `連絡しやすい時間帯：${valueOf(formData, 'contactTime')}`,
       '',
