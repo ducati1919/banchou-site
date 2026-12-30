@@ -1,2 +1,4 @@
 https://www.s-banchou.com/* https://s-banchou.com/:splat 301
 https://banchou-site.pages.dev/* https://s-banchou.com/:splat 301
+/price /rooms 301
+/price.html /rooms 301
